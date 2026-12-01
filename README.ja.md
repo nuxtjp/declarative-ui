@@ -10,10 +10,10 @@
 
 ## 使い方
 
-Nuxtアプリに、npmで公開済みの [@nuxtjp/declarative-ui 0.10.0](https://www.npmjs.com/package/@nuxtjp/declarative-ui/v/0.10.0) を導入できます。
+Nuxtアプリに、npmで公開済みの [@nuxtjp/declarative-ui](https://www.npmjs.com/package/@nuxtjp/declarative-ui) を導入できます。
 
 ```sh
-pnpm add @nuxtjp/declarative-ui@0.10.0
+pnpm add @nuxtjp/declarative-ui
 ```
 
 ソースの開発・検証コマンドは[英語版の Getting started](README.md#getting-started)を参照してください。

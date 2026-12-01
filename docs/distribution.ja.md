@@ -2,7 +2,7 @@
 
 [English](distribution.md)
 
-[0.10.0はnpmで公開済みです](https://www.npmjs.com/package/@nuxtjp/declarative-ui/v/0.10.0)。レジストリのprovenanceは[所有元の初回公開Workflow](https://github.com/nuxtjp/declarative-ui/actions/runs/38316188264)を参照しています。[interaction fixture](https://github.com/nuxtjp/nuxt-interaction-fixture/blob/main/package.json)はnpmの同バージョンを指定しています。
+[npmの @nuxtjp/declarative-ui](https://www.npmjs.com/package/@nuxtjp/declarative-ui) から現行版を導入できます。利用する版のアーカイブと来歴を確認してください。[interaction fixture](https://github.com/nuxtjp/nuxt-interaction-fixture/blob/main/package.json) は、利用側で検証した版を指定しています。
 
 所有元のCIは、候補ごとにテスト・型検証・ビルド・packを実行します。独立したconsumerで実際のTGZを導入し、公開宣言、スナップショット、型、コンポーネントのSSRを確認して`npm-candidate`を保存します。兄弟リポジトリのソースや実アカウントは不要です。public API例はスコープが異なる宣言や実行コードを含む宣言を拒否します。UIはスコープでキャッシュを分離し、認証はホストが担います。
 

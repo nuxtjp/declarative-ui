@@ -2,7 +2,7 @@
 
 [日本語](distribution.ja.md)
 
-Version [0.10.0 is published on npm](https://www.npmjs.com/package/@nuxtjp/declarative-ui/v/0.10.0). Its registry provenance identifies the [owner's initial publication workflow run](https://github.com/nuxtjp/declarative-ui/actions/runs/38316188264). The [interaction fixture](https://github.com/nuxtjp/nuxt-interaction-fixture/blob/main/package.json) declares the registry version.
+Install the current release of [@nuxtjp/declarative-ui from npm](https://www.npmjs.com/package/@nuxtjp/declarative-ui). Verify the release archive and provenance for the version you install. The [interaction fixture](https://github.com/nuxtjp/nuxt-interaction-fixture/blob/main/package.json) records its own tested version.
 
 Owner CI builds, tests and packs each candidate, installs the actual TGZ with public dependencies in a separate consumer, checks public declarations, snapshots, types and component SSR, and retains `npm-candidate`. It imports no sibling source and uses no real account. The public-import playground rejects a different scope and executable declaration. UI scope provides cache isolation; the host supplies authentication.
 
