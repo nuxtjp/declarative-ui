@@ -15,10 +15,10 @@ The host supplies routes, application handlers, authorization and durable state.
 
 ## Getting started
 
-Install [@nuxtjp/declarative-ui 0.10.0](https://www.npmjs.com/package/@nuxtjp/declarative-ui/v/0.10.0) from npm in your Nuxt application:
+Install [@nuxtjp/declarative-ui](https://www.npmjs.com/package/@nuxtjp/declarative-ui) from npm in your Nuxt application:
 
 ```sh
-pnpm add @nuxtjp/declarative-ui@0.10.0
+pnpm add @nuxtjp/declarative-ui
 ```
 
 The transport and interaction contracts use the published npm versions of `@crowsi/interaction-transport` and `@zixcel/interaction`.
