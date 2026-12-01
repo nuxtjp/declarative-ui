@@ -4,11 +4,13 @@ import { mkdtempSync, writeFileSync, copyFileSync, readFileSync, rmSync } from '
 import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { createServer } from 'node:net'
+const { devDependencies: { nuxt, vue } } = JSON.parse(
+ readFileSync(new URL('../../package.json', import.meta.url), 'utf8'))
 const archive = resolve(process.argv[2]), project = mkdtempSync(join(tmpdir(), 'public-ui-consumer-'))
 const env = { ...process.env, CI:'true', NUXT_TELEMETRY_DISABLED:'1', NPM_CONFIG_REGISTRY:'https://registry.npmjs.org',
  NPM_CONFIG_USERCONFIG:join(project,'empty.npmrc'), NPM_CONFIG_GLOBALCONFIG:join(project,'empty-global.npmrc'),
  NODE_AUTH_TOKEN:'', NPM_TOKEN:'', GH_TOKEN:'', GITHUB_TOKEN:'' }
-const pm=['npm','exec','--yes','--ignore-scripts','--package=pnpm@10.29.3','--','pnpm']
+const pm=['pnpm']
 function run(args) { try { return execFileSync(args[0],args.slice(1),{cwd:project,env,encoding:'utf8',timeout:240000}) }
  catch(error) { throw new Error(`${args[0]} failed: ${String(error.stdout ?? '').slice(-1600)} ${String(error.stderr ?? '').slice(-1600)}`) } }
 let server
@@ -18,19 +20,17 @@ try {
   private:true, type:'module', packageManager:'pnpm@10.29.3',
   pnpm:{overrides:{'archiver@8.0.0>readdir-glob':'4.0.0'}},
   dependencies:{
-   'simple-git':'4.0.2', '@nuxtjp/declarative-ui':`file:${archive}`,
-   nuxt:'4.6.4', vue:'3.5.43', '@nuxt/ui':'4.11.3',
+   '@nuxtjp/declarative-ui':`file:${archive}`, nuxt, vue, '@nuxt/ui':'4.11.3',
    typescript:'5.9.3', 'vue-tsc':'3.2.8'
   },
   devDependencies:{'@nuxtjp/dependency-security':'0.2.3'}
  }))
  run([...pm,'install','--ignore-scripts'])
- // Reuse the managed Nuxt dependency-security setup as development tooling.
- // Explicit Git fixture exercises its ESM backport even when current devtools
- // no longer imports simple-git; it is not a UI runtime dependency.
  run([...pm,'exec','nuxtjp-security-config','--project-root','.','--apply'])
  run([...pm,'install','--no-frozen-lockfile','--ignore-scripts'])
  run([...pm,'install','--frozen-lockfile','--ignore-scripts'])
+ const installedNuxt=JSON.parse(readFileSync(join(project,'node_modules/nuxt/package.json'),'utf8')).version
+ assert.equal(installedNuxt,nuxt)
  run([...pm,'exec','nuxtjp-security-check','--project-root','.'])
  copyFileSync(new URL('../../playground/public-api/demo.mjs',import.meta.url),join(project,'demo.mjs'))
  process.stdout.write(run(['node','demo.mjs']))
@@ -46,5 +46,5 @@ try {
  for(let i=0;i<40;i++){try{const r=await fetch(`http://127.0.0.1:${port}`);if(r.ok){assert.ok((await r.text()).includes('Synthetic public consumer'));ready=true;break}}catch{} await new Promise(done=>setTimeout(done,250))}
  assert.ok(ready,'Public component SSR did not become ready')
  const lock=readFileSync(join(project,'pnpm-lock.yaml'),'utf8');assert.ok(!lock.includes('ecosystem-private'))
- console.log(JSON.stringify({publicTGZ:true,publicTypes:true,componentSSR:true,realAccount:false,sourceSiblingCheckout:false}))
+ console.log(JSON.stringify({publicTGZ:true,nuxt:installedNuxt,publicTypes:true,componentSSR:true,realAccount:false,sourceSiblingCheckout:false}))
 } finally { server?.kill('SIGTERM');rmSync(project,{recursive:true,force:true}) }

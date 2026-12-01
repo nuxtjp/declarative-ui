@@ -32,8 +32,6 @@ pnpm test
 pnpm build
 ```
 
-## Examples and interface details
-
 ## Ownership
 
 - Zixcel: resource/value/action/change contracts and typed application outcomes.
@@ -65,7 +63,7 @@ is a value rather than absence.
 
 ## Public distribution
 
-[Publication evidence and consumer verification](docs/distribution.md) · [Public API playground](playground/public-api/demo.mjs). The owner CI installs the candidate archive in an isolated consumer and checks public types, refusal and component SSR.
+[Publication evidence and consumer verification](docs/distribution.md) · [Public API playground](playground/public-api/demo.mjs). The owner CI installs the candidate archive in an isolated consumer and checks public types, refusal and component SSR on the Nuxt version declared for development.
 
 [OSS responsibility and source completion](docs/oss-source-contract.md) defines the supported package boundary and required acceptance. It does not declare unexecuted source, distribution or production checks complete.
 

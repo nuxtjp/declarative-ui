@@ -23,5 +23,4 @@ pnpm add @nuxtjp/declarative-ui@0.10.0
 
 [公開証跡と利用側の検証](docs/distribution.ja.md)および[public API例](playground/public-api/demo.mjs)を参照してください。
 
-Dependency updates: [repository policy](docs/dependency-updates.md).
-Registry releases: [version tags and GitHub OIDC](docs/registry-release.md).
+[依存関係の更新方針](docs/dependency-updates.md) · [公開手順](docs/registry-release.md)

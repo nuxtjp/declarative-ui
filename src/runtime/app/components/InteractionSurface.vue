@@ -31,8 +31,9 @@ function checkedRead(raw: unknown, scope: string): Outcome<ViewSnapshot> {
 const { data, refresh } = await useAsyncData(key, async () => {
   const scope = props.scope, request = {method:'read',params:{view:props.view}}
   try {
+    const options = {method:'post' as const, body:request}
     const result = typeof window === 'undefined'
-      ? await requestFetch<unknown, string, 'post'>(props.endpoint, {method:'post',body:request})
+      ? await requestFetch<unknown, string, 'post'>(props.endpoint, options)
       : await transport.request(request)
     return checkedRead(result, scope)
   } catch (error) { return transportFailure(error) }
