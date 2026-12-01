@@ -13,13 +13,17 @@ Render a declared interface and show typed interaction results in a Nuxt applica
 
 The host supplies routes, application handlers, authorization and durable state. UI declarations do not create authority.
 
-Package distribution is not activated by this documentation. Use the checked-in source and the declared dependency versions; published availability must be verified separately.
-
 ## Getting started
 
-The transport and interaction contracts use the published npm versions `@crowsi/interaction-transport` and `@zixcel/interaction`. No private registry or local TGZ is required for these dependencies. This UI package itself has not yet been published; build the source for development and fixture verification.
+Install [@nuxtjp/declarative-ui 0.10.0](https://www.npmjs.com/package/@nuxtjp/declarative-ui/v/0.10.0) from npm in your Nuxt application:
 
-Use `pnpm@10.29.3` and the Node.js version declared in `engines` in `package.json`. Run from this repository:
+```sh
+pnpm add @nuxtjp/declarative-ui@0.10.0
+```
+
+The transport and interaction contracts use the published npm versions of `@crowsi/interaction-transport` and `@zixcel/interaction`.
+
+To develop or verify the source, use `pnpm@10.29.3` and the Node.js version declared in `engines` in `package.json`. Run from this repository:
 
 ```sh
 pnpm install --frozen-lockfile
@@ -27,8 +31,6 @@ pnpm typecheck
 pnpm test
 pnpm build
 ```
-
-## Examples and interface details
 
 ## Ownership
 
@@ -59,9 +61,9 @@ is a value rather than absence.
 
 [Implementation and public interfaces](src) · [Verification cases](test) · [Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [License](LICENSE) · [Attribution notices](NOTICE)
 
-## Public distribution candidate
+## Public distribution
 
-[Owner candidate/initial registration/OIDC stage runbook](docs/distribution.md) · [Public API playground](playground/public-api/demo.mjs). The owner CI installs the actual TGZ in an isolated consumer and checks public types, refusal and component SSR.
+[Publication evidence and consumer verification](docs/distribution.md) · [Public API playground](playground/public-api/demo.mjs). The owner CI installs the candidate archive in an isolated consumer and checks public types, refusal and component SSR on the Nuxt version declared for development.
 
 [OSS responsibility and source completion](docs/oss-source-contract.md) defines the supported package boundary and required acceptance. It does not declare unexecuted source, distribution or production checks complete.
 
