@@ -13,7 +13,7 @@ function dependency(name, version) {
   return createRequire(path.join(store, matches[0], 'node_modules', name, 'package.json'))(name);
 }
 const braces = dependency('braces', '3.0.3');
-const forge = dependency('node-forge', '1.4.0');
+const forge = dependency('node-forge', '1.4.4');
 test('brace compilation, expansion and stringification retain ordinary behavior', () => {
   assert.equal(braces.compile('src/{a,b}.vue'), 'src/(a|b).vue');
   assert.deepEqual(braces.expand('src/{a,b}.vue'), ['src/a.vue', 'src/b.vue']);

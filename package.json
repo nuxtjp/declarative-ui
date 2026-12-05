@@ -67,8 +67,7 @@
       "esbuild@0.27.7": "0.28.2"
     },
     "patchedDependencies": {
-      "braces@3.0.3": "patches/braces@3.0.3.patch",
-      "node-forge@1.4.0": "patches/node-forge@1.4.0.patch"
+      "braces@3.0.3": "patches/braces@3.0.3.patch"
     }
   },
   "publishConfig": {
