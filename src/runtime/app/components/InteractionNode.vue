@@ -49,7 +49,7 @@ const columns = computed(() => (props.node.fields ?? []).map(field => ({accessor
       <UInput v-else-if="field?.type === 'string'" v-model="textModel" :maxlength="field.max_length" :disabled="context.busy.value" />
       <UAlert v-else color="warning" title="Input capability unavailable" />
     </UFormField>
-    <UTable v-else-if="node.kind === 'collection'" :data="rows" :columns="columns" />
+    <LazyUTable v-else-if="node.kind === 'collection'" :data="rows" :columns="columns" />
     <UButton v-else-if="node.kind === 'action'" :loading="context.busy.value" :disabled="action?.availability.state !== 'available'"
       @click="context.invoke(node.resource!, node.operation!)">{{ node.label }}</UButton>
     <template v-else-if="node.kind === 'feedback' && context.feedback.value">
